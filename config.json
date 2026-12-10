@@ -1,0 +1,53 @@
+{
+  "_note": "Foreman dashboard settings. Hours only - never put dollar figures in this file, it is public.",
+  "job_name": "SYFS - 471-473 Crown Street, Wollongong",
+  "time_clock_id": 1073688,
+  "connecteam_job_id": "46f40549-c365-4a21-bcc3-97703df45415",
+  "job_start_date": "2026-11-01",
+  "warning_point": 0.85,
+  "unassigned_level": "BASEMENT LEVEL (incl. Foundations & Crane Base)",
+  "levels": [
+    {
+      "level": "BASEMENT LEVEL (incl. Foundations & Crane Base)",
+      "budget_hours": 338.6,
+      "extra_hours": 0,
+      "match": ["BASEMENT"]
+    },
+    {
+      "level": "GROUND LEVEL",
+      "budget_hours": 1347.8,
+      "extra_hours": 0,
+      "match": ["GROUND"]
+    },
+    {
+      "level": "LEVEL 1",
+      "budget_hours": 1379.6,
+      "extra_hours": 0,
+      "match": ["LEVEL 1"]
+    },
+    {
+      "level": "LEVEL 2",
+      "budget_hours": 942.5,
+      "extra_hours": 0,
+      "match": ["LEVEL 2"]
+    },
+    {
+      "level": "ROOF",
+      "budget_hours": 593.6,
+      "extra_hours": 0,
+      "match": ["ROOF"]
+    },
+    {
+      "level": "EXTERNAL WORKS – RAMP, CW2 TO SIDE OF RAMP & SIDE PATHS",
+      "budget_hours": 186.0,
+      "extra_hours": 0,
+      "match": ["EXTERNAL"]
+    },
+    {
+      "level": "TEMPORARY DRIVEWAY",
+      "budget_hours": 22.9,
+      "extra_hours": 0,
+      "match": ["DRIVEWAY"]
+    }
+  ]
+}

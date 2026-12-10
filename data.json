@@ -1,0 +1,145 @@
+{
+ "job": "SYFS - 471-473 Crown Street, Wollongong",
+ "updated_at": "2026-12-11T09:18+11:00",
+ "still_clocked_in": 0,
+ "levels": [
+  {
+   "level": "BASEMENT LEVEL (incl. Foundations & Crane Base)",
+   "order": 1,
+   "budget_hours": 338.6,
+   "hours_used": 247.7,
+   "crew_hours": 247.7,
+   "other_hours": 0.0,
+   "hours_left": 90.9,
+   "pct_used": 0.7316,
+   "hours_this_week": 92.7,
+   "hours_last_week": 86.6,
+   "status": "On track"
+  },
+  {
+   "level": "GROUND LEVEL",
+   "order": 2,
+   "budget_hours": 1347.8,
+   "hours_used": 0.0,
+   "crew_hours": 0.0,
+   "other_hours": 0.0,
+   "hours_left": 1347.8,
+   "pct_used": 0.0,
+   "hours_this_week": 0.0,
+   "hours_last_week": 0.0,
+   "status": "Not started"
+  },
+  {
+   "level": "LEVEL 1",
+   "order": 3,
+   "budget_hours": 1379.6,
+   "hours_used": 0.0,
+   "crew_hours": 0.0,
+   "other_hours": 0.0,
+   "hours_left": 1379.6,
+   "pct_used": 0.0,
+   "hours_this_week": 0.0,
+   "hours_last_week": 0.0,
+   "status": "Not started"
+  },
+  {
+   "level": "LEVEL 2",
+   "order": 4,
+   "budget_hours": 942.5,
+   "hours_used": 0.0,
+   "crew_hours": 0.0,
+   "other_hours": 0.0,
+   "hours_left": 942.5,
+   "pct_used": 0.0,
+   "hours_this_week": 0.0,
+   "hours_last_week": 0.0,
+   "status": "Not started"
+  },
+  {
+   "level": "ROOF",
+   "order": 5,
+   "budget_hours": 593.6,
+   "hours_used": 0.0,
+   "crew_hours": 0.0,
+   "other_hours": 0.0,
+   "hours_left": 593.6,
+   "pct_used": 0.0,
+   "hours_this_week": 0.0,
+   "hours_last_week": 0.0,
+   "status": "Not started"
+  },
+  {
+   "level": "EXTERNAL WORKS – RAMP, CW2 TO SIDE OF RAMP & SIDE PATHS",
+   "order": 6,
+   "budget_hours": 186.0,
+   "hours_used": 0.0,
+   "crew_hours": 0.0,
+   "other_hours": 0.0,
+   "hours_left": 186.0,
+   "pct_used": 0.0,
+   "hours_this_week": 0.0,
+   "hours_last_week": 0.0,
+   "status": "Not started"
+  },
+  {
+   "level": "TEMPORARY DRIVEWAY",
+   "order": 7,
+   "budget_hours": 22.9,
+   "hours_used": 0.0,
+   "crew_hours": 0.0,
+   "other_hours": 0.0,
+   "hours_left": 22.9,
+   "pct_used": 0.0,
+   "hours_this_week": 0.0,
+   "hours_last_week": 0.0,
+   "status": "Not started"
+  },
+  {
+   "level": "TOTAL",
+   "order": 8,
+   "budget_hours": 4811.0,
+   "hours_used": 247.7,
+   "crew_hours": 247.7,
+   "other_hours": 0.0,
+   "hours_left": 4563.3,
+   "pct_used": 0.0515,
+   "hours_this_week": 92.7,
+   "hours_last_week": 86.6,
+   "status": "On track"
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-10-19",
+   "hours": 0
+  },
+  {
+   "week": "2026-10-26",
+   "hours": 0
+  },
+  {
+   "week": "2026-11-02",
+   "hours": 0
+  },
+  {
+   "week": "2026-11-09",
+   "hours": 0
+  },
+  {
+   "week": "2026-11-16",
+   "hours": 0
+  },
+  {
+   "week": "2026-11-23",
+   "hours": 68.4
+  },
+  {
+   "week": "2026-11-30",
+   "hours": 86.6
+  },
+  {
+   "week": "2026-12-07",
+   "hours": 92.7
+  }
+ ]
+}

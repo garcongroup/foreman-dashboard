@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Foreman Dashboard</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#f4f6f6;--fg:#101418;--mute:#5b6669;--panel:#fff;--line:#d0d7d9;--grid:#e3e8e9;--teal:#2B7A85;--navy:#082B31;--warn:#E2B714;--bad:#C62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1a1c;--fg:#e9eef0;--mute:#9fb0b4;--panel:#12262a;--line:#24414a;--grid:#1d3439;--bad:#EF5350}}
+:root[data-theme=dark]{--bg:#0d1a1c;--fg:#e9eef0;--mute:#9fb0b4;--panel:#12262a;--line:#24414a;--grid:#1d3439;--bad:#EF5350}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Arial,Helvetica,sans-serif;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:8px;padding:14px 20px;margin-bottom:14px}
+.brand img{height:46px;width:auto;display:block}
+.brand h1{margin:0;font-size:24px;padding-left:18px;border-left:1px solid rgba(255,255,255,.35);line-height:1.15}
+.brand h1 small{display:block;font-weight:400;font-size:13px;opacity:.85}
+h2{font-size:18px;font-weight:700;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--teal)}
+.lede{margin:0 0 12px}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:18px}
+.big{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.big b{font-weight:400;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--grid);margin:8px 0}
+.bar>i{display:block;height:100%;border-radius:inherit}
+.bar>b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg);border-radius:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;margin:14px 0 0}
+.stats dt{font-size:13px;color:var(--mute)}.stats dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel);font-size:13px;font-variant-numeric:tabular-nums}
+.box .nm{font-weight:700;font-size:15px;line-height:1.3;margin-bottom:6px}
+.box .ln{display:flex;justify-content:space-between;gap:8px;color:var(--mute);padding:1px 0}
+.box .ln b{color:var(--fg)}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-top:6px}
+.chart{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{fill:var(--mute);font-size:19px;font-family:Arial,Helvetica,sans-serif}
+details{margin-top:26px;font-size:13px;color:var(--mute)}
+details summary{color:var(--teal);cursor:pointer}
+details li{margin-bottom:4px}
+.foot{margin-top:20px;font-size:12px;color:var(--mute)}
+.err{color:var(--bad);font-weight:700}
+@media (max-width:520px){.brand{padding:12px 14px}.brand img{height:36px}.brand h1{font-size:20px;padding-left:12px}.big b{font-size:36px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <img src="logo.png" alt="Garcon Group">
+    <h1>Foreman Dashboard<small id="job">Loading…</small></h1>
+  </header>
+  <p class="lede" id="lede"></p>
+
+  <h2>Whole job</h2>
+  <div class="card">
+    <div class="big"><b id="left">–</b><span class="sub">hours left</span></div>
+    <div class="bar" id="jobBar"></div>
+    <div class="sub"><span id="used">–</span> of <span id="budget">–</span> budget hours used. The line on the bar is the warning point – once the bar passes it, let the office know.</div>
+    <dl class="stats">
+      <div><dt>Hours this week</dt><dd id="wk">–</dd></div>
+      <div><dt>Hours last week</dt><dd id="lwk">–</dd></div>
+      <div><dt>% of hours used</dt><dd id="pct">–</dd></div>
+    </dl>
+  </div>
+
+  <h2>By level</h2>
+  <p class="note">Hours the boys clock into each level in Connecteam, against the hours allowed for that level's formwork and stripping. Make sure everyone clocks into the right level, or the hours land in the wrong box.</p>
+  <div class="grid" id="levels"></div>
+
+  <h2>Hours per week</h2>
+  <div class="chart" id="weeks"></div>
+
+  <details>
+    <summary>How the hours are worked out</summary>
+    <ul>
+      <li><b>Hours used</b>: Connecteam hours clocked to each level, plus any extra labour (labour hire, strippers) the office has added to that level as hours.</li>
+      <li><b>Budget hours</b>: the hours allowed for each level's formwork and stripping in the job budget.</li>
+      <li><b>Hours left</b>: budget hours less hours used. Red means the level is over its hours.</li>
+      <li><b>The line</b> on each bar is the warning point, just before the hours run out.</li>
+      <li><b>Colours</b>: blue is on track, yellow is past the line (getting close), red is over the budget hours.</li>
+      <li>Updated every day at 6pm. Hours only count once the boys clock out. Weeks start on Monday.</li>
+    </ul>
+  </details>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+(function () {
+  var WARN = 0.85;
+  var $ = function (id) { return document.getElementById(id); };
+  var hrs = function (v) { return v == null ? '–' : (+v).toLocaleString('en-AU', {maximumFractionDigits: 1}); };
+  var pct = function (v) { return v == null ? '–' : Math.round(v * 100) + '%'; };
+  var col = function (r) { return !r || r.budget_hours == null ? 'var(--mute)' : r.hours_left < 0 ? 'var(--bad)' : r.pct_used >= WARN ? 'var(--warn)' : 'var(--teal)'; };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var fill = function (bar, r) {
+    bar.replaceChildren();
+    var f = el('i'); f.style.width = Math.max(0, Math.min(1, r.pct_used || 0)) * 100 + '%'; f.style.background = col(r);
+    var m = el('b'); m.style.left = WARN * 100 + '%';
+    bar.title = pct(r.pct_used) + ' of the budget hours used';
+    bar.append(f, m);
+  };
+  var dmy = function (iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; };
+
+  function draw(d) {
+    var rows = d.levels || [];
+    var t = rows.find(function (r) { return r.level === 'TOTAL'; }) || {};
+    $('job').textContent = String(d.job || '').replace(' - ', ' – ');
+    document.title = 'Foreman Dashboard – ' + (d.job || '');
+    $('lede').innerHTML = '';
+    $('lede').append('The job has used ', el('b', null, pct(t.pct_used)), ' of its formwork + stripping hours, with ', el('b', null, hrs(t.hours_left)), ' hours left.');
+    $('left').textContent = hrs(t.hours_left); $('left').style.color = t.hours_left < 0 ? 'var(--bad)' : '';
+    $('used').textContent = hrs(t.hours_used); $('budget').textContent = hrs(t.budget_hours);
+    $('wk').textContent = hrs(t.hours_this_week); $('lwk').textContent = hrs(t.hours_last_week); $('pct').textContent = pct(t.pct_used);
+    fill($('jobBar'), t);
+
+    var g = $('levels'); g.replaceChildren();
+    rows.filter(function (r) { return r.level !== 'TOTAL'; }).sort(function (a, b) { return a.order - b.order; }).forEach(function (r) {
+      var b = el('div', 'box'); b.append(el('div', 'nm', r.level));
+      var line = function (label, v, red) { var ln = el('div', 'ln'); var x = el('b', null, v); if (red) x.style.color = 'var(--bad)'; ln.append(el('span', null, label), x); return ln; };
+      var bar = el('div', 'bar'); fill(bar, r);
+      b.append(line('Hours used', hrs(r.hours_used)), line('Budget hours', hrs(r.budget_hours)), bar,
+               line('Hours left', hrs(r.hours_left), r.hours_left < 0), line('% used', pct(r.pct_used)), line('This week', hrs(r.hours_this_week)));
+      if (r.other_hours > 0) b.append(line('incl. labour hire / strippers', hrs(r.other_hours)));
+      var p = el('span', 'pill', r.status); p.style.color = col(r); b.append(p);
+      g.append(b);
+    });
+
+    var w = d.weeks || [], box = $('weeks'); box.replaceChildren();
+    if (!w.some(function (x) { return x.hours > 0; })) { box.append(el('p', 'note', 'No hours clocked to the job in the last 8 weeks.')); }
+    else {
+      var W = 640, H = 260, L = 56, R = 8, T = 26, B = 34, max = Math.max.apply(null, w.map(function (x) { return x.hours; })) * 1.15;
+      var step = Math.pow(10, Math.floor(Math.log10(max))); var top = Math.ceil(max / step) * step;
+      var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Hours clocked per week');
+      var mk = function (tag, a) { var e = document.createElementNS(ns, tag); for (var k in a) e.setAttribute(k, a[k]); svg.append(e); return e; };
+      var y = function (v) { return T + (H - T - B) * (1 - v / top); };
+      for (var i = 0; i <= 4; i++) { var v = top * i / 4; mk('line', {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--grid)'}); mk('text', {x: L - 6, y: y(v) + 4, 'text-anchor': 'end'}).textContent = hrs(v); }
+      var bw = (W - L - R) / w.length;
+      w.forEach(function (x, k) {
+        var cx = L + bw * k;
+        var r = mk('rect', {x: cx + bw * 0.18, width: bw * 0.64, y: y(x.hours), height: Math.max(0, y(0) - y(x.hours)), rx: 2, fill: 'var(--teal)'});
+        var tt = document.createElementNS(ns, 'title'); tt.textContent = 'Week of ' + dmy(x.week) + ': ' + hrs(x.hours) + ' hrs'; r.append(tt);
+        if (x.hours > 0) mk('text', {x: cx + bw / 2, y: y(x.hours) - 5, 'text-anchor': 'middle'}).textContent = hrs(x.hours);
+        mk('text', {x: cx + bw / 2, y: H - 8, 'text-anchor': 'middle'}).textContent = dmy(x.week);
+      });
+      box.append(svg);
+    }
+    var when = new Date(d.updated_at);
+    $('foot').textContent = 'Last updated ' + (isNaN(when) ? d.updated_at : when.toLocaleString('en-AU', {weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Australia/Sydney'})) + '.';
+  }
+
+  fetch('data.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(draw)
+    .catch(function () { $('job').textContent = ''; $('lede').replaceChildren(el('span', 'err', 'The hours couldn’t load. Refresh the page, or let the office know.')); });
+})();
+</script>
+</body>
+</html>
