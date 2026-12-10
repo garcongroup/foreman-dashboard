@@ -1,0 +1,37 @@
+name: Update foreman dashboard
+
+on:
+  schedule:
+    # 6pm Sydney in summer (AEDT, UTC+11) and again an hour later as a back-up;
+    # in winter (AEST) these land at 5pm and 6pm.
+    - cron: "0 7 * * *"
+    - cron: "0 8 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull hours from Connecteam
+        env:
+          CONNECTEAM_API_KEY: ${{ secrets.CONNECTEAM_API_KEY }}
+        run: python update.py
+      - name: Save the new figures
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Daily hours update"
+          git push
