@@ -1,18 +1,18 @@
 {
  "job": "SYFS - 471-473 Crown Street, Wollongong",
- "updated_at": "2026-12-19T01:29+11:00",
+ "updated_at": "2026-12-19T17:55+11:00",
  "still_clocked_in": 0,
  "levels": [
   {
    "level": "BASEMENT LEVEL (incl. Foundations & Crane Base)",
    "order": 1,
    "budget_hours": 338.6,
-   "hours_used": 294.9,
-   "crew_hours": 294.9,
+   "hours_used": 295.3,
+   "crew_hours": 295.3,
    "other_hours": 0.0,
-   "hours_left": 43.7,
-   "pct_used": 0.871,
-   "hours_this_week": 51.2,
+   "hours_left": 43.3,
+   "pct_used": 0.8722,
+   "hours_this_week": 51.7,
    "hours_last_week": 88.6,
    "status": "Getting close"
   },
@@ -98,12 +98,12 @@
    "level": "TOTAL",
    "order": 8,
    "budget_hours": 4811.0,
-   "hours_used": 294.9,
-   "crew_hours": 294.9,
+   "hours_used": 295.3,
+   "crew_hours": 295.3,
    "other_hours": 0.0,
-   "hours_left": 4516.1,
-   "pct_used": 0.0613,
-   "hours_this_week": 51.2,
+   "hours_left": 4515.7,
+   "pct_used": 0.0614,
+   "hours_this_week": 51.7,
    "hours_last_week": 88.6,
    "status": "On track"
   }
@@ -139,7 +139,7 @@
   },
   {
    "week": "2026-12-14",
-   "hours": 51.2
+   "hours": 51.7
   }
  ]
 }
