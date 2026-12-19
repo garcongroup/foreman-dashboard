@@ -7,7 +7,7 @@ Here's how the app works:
 - **Worker** (`receipt-worker/worker.js`): a free Cloudflare Worker that holds the
   Xero login and the PINs. The phone only ever talks to the Worker.
 - **Xero**: each receipt becomes a **DRAFT** bill from contact *Receipts – to check*,
-  with $0, one line ("note — submitted by Name"), the Job Ref set and the photo attached.
+  with $0, one line ("Receipt — submitted by Name"), the Job Ref set and the photo attached.
   The office types in the amount and account, then approves it in Xero as usual.
   The Worker can only read tracking categories, create draft bills and attach files.
   It can't approve, pay, edit or delete anything.

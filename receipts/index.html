@@ -62,20 +62,13 @@ textarea{min-height:70px;resize:vertical}
     <p class="who">Sending as <b id="who"></b></p>
 
     <label>Receipt photo</label>
-    <div class="row">
-      <button class="btn" type="button" id="camBtn">📷 Take photo</button>
-      <button class="btn alt" type="button" id="upBtn">Upload</button>
-    </div>
-    <input id="cam" type="file" accept="image/*" capture="environment" class="hide">
+    <button class="btn alt" type="button" id="upBtn">📷 Add receipt photo</button>
     <input id="up" type="file" accept="image/*" class="hide">
     <img id="preview" class="hide" alt="Receipt preview">
     <p id="size" class="hint"></p>
 
-    <label for="job">Job</label>
+    <label for="job">What job is it for?</label>
     <select id="job"><option value="">Loading jobs…</option></select>
-
-    <label for="note">Note <span style="font-weight:400;color:var(--mute)">(optional)</span></label>
-    <textarea id="note" maxlength="300" placeholder="e.g. Fuel for ute, Bunnings screws"></textarea>
 
     <button id="send" class="btn" type="button" disabled>Send</button>
     <div id="msg"></div>
@@ -139,9 +132,8 @@ function fillJobs(jobs) {
 }
 
 // ---------- Photo ----------
-$('camBtn').onclick = function () { $('cam').click(); };
 $('upBtn').onclick = function () { $('up').click(); };
-$('cam').onchange = $('up').onchange = function (e) { var f = e.target.files[0]; e.target.value = ''; if (f) takePhoto(f); };
+$('up').onchange = function (e) { var f = e.target.files[0]; e.target.value = ''; if (f) takePhoto(f); };
 
 function loadImage(file) {
   if (window.createImageBitmap) {
@@ -183,6 +175,7 @@ function takePhoto(file) {
     photo = b; submissionId = uuid();
     $('preview').src = URL.createObjectURL(b); $('preview').classList.remove('hide');
     $('size').textContent = 'Photo ready (' + Math.round(b.size / 1024) + ' KB)';
+    $('upBtn').textContent = 'Change photo';
     say('msg', ''); ready();
   }).catch(function (e) { say('msg', e.message, 'bad'); });
 }
@@ -190,7 +183,6 @@ function takePhoto(file) {
 // ---------- Send ----------
 function ready() { $('send').disabled = !(photo && $('job').value); }
 $('job').onchange = function () { localStorage.setItem('receiptJob', $('job').value); submissionId = photo ? uuid() : null; ready(); };
-$('note').oninput = function () { if (photo) submissionId = uuid(); };
 
 $('send').onclick = function () {
   if (!photo) return say('msg', 'Take or upload a photo first.', 'bad');
@@ -198,12 +190,11 @@ $('send').onclick = function () {
   var fd = new FormData();
   fd.append('photo', photo, 'receipt.jpg');
   fd.append('job', $('job').value);
-  fd.append('note', $('note').value.trim());
   fd.append('submissionId', submissionId);
   $('send').disabled = true; say('msg', 'Sending…', 'busy');
   api('/receipt', {method: 'POST', body: fd}).then(function (d) {
     say('msg', 'Sent ✓  (' + d.job + ')', 'ok');
-    photo = null; submissionId = null; $('note').value = ''; $('preview').classList.add('hide'); $('size').textContent = '';
+    photo = null; submissionId = null; $('upBtn').textContent = '📷 Add receipt photo'; $('preview').classList.add('hide'); $('size').textContent = '';
     if (navigator.vibrate) navigator.vibrate(80);
   }).catch(function (e) {
     if (e.status === 401) { localStorage.removeItem('receiptPin'); pin = ''; show('pinScreen'); say('pinMsg', 'Your PIN no longer works. Enter it again or ask the office.', 'bad'); return; }
