@@ -1,6 +1,6 @@
 {
  "job": "SYFS - 471-473 Crown Street, Wollongong",
- "updated_at": "2026-12-20T17:56+11:00",
+ "updated_at": "2026-12-21T00:03+11:00",
  "still_clocked_in": 0,
  "levels": [
   {
@@ -12,8 +12,8 @@
    "other_hours": 0.0,
    "hours_left": 43.3,
    "pct_used": 0.8722,
-   "hours_this_week": 51.7,
-   "hours_last_week": 88.6,
+   "hours_this_week": 0.0,
+   "hours_last_week": 51.7,
    "status": "Getting close"
   },
   {
@@ -103,16 +103,12 @@
    "other_hours": 0.0,
    "hours_left": 4515.7,
    "pct_used": 0.0614,
-   "hours_this_week": 51.7,
-   "hours_last_week": 88.6,
+   "hours_this_week": 0.0,
+   "hours_last_week": 51.7,
    "status": "On track"
   }
  ],
  "weeks": [
-  {
-   "week": "2026-10-26",
-   "hours": 0
-  },
   {
    "week": "2026-11-02",
    "hours": 0
@@ -140,6 +136,10 @@
   {
    "week": "2026-12-14",
    "hours": 51.7
+  },
+  {
+   "week": "2026-12-21",
+   "hours": 0
   }
  ]
 }
